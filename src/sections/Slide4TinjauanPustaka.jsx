@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
+import { ArrowRight } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { SlideReveal } from '../components/SlideReveal';
 import { Panel } from '../components/Panel';
@@ -113,7 +114,7 @@ export function Slide4TinjauanPustaka({ isActive = false }) {
           {/* Center theory card */}
           <motion.div
             {...cardMotion(0.16)}
-            className="max-w-xl mx-auto w-full"
+            className="max-w-2xl mx-auto w-full"
           >
             <Panel variant="white" className="p-3.5 flex flex-col gap-2">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -131,7 +132,49 @@ export function Slide4TinjauanPustaka({ isActive = false }) {
                 onToggle={() => toggleId(centerTheory.id)}
                 buttonClassName="min-h-[40px] py-2"
               >
-                {centerTheory.body}
+                <div className="flex flex-col gap-3.5">
+                  <p>{centerTheory.body}</p>
+
+                  {Array.isArray(centerTheory.sorModel) ? (
+                    <div className="rounded-[10px] border border-slate-200 bg-white p-3.5">
+                      <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr_auto_1fr] gap-2.5 items-start">
+                        {centerTheory.sorModel.map((step, sIdx) => (
+                          <Fragment key={step.letter}>
+                            <div className="flex flex-col items-center text-center gap-2">
+                              <div
+                                style={{ backgroundColor: step.bg }}
+                                className="w-full rounded-[10px] px-3 py-3 text-white flex flex-col items-center gap-1"
+                              >
+                                <span className="font-display text-2xl font-extrabold leading-none">
+                                  {step.letter}
+                                </span>
+                                <em className="italic text-xs font-medium text-white/95">
+                                  {step.stage}
+                                </em>
+                                <div className="w-4/5 h-px bg-white/40 my-1" />
+                                <em className="italic text-sm font-bold leading-snug">
+                                  {step.variable}
+                                </em>
+                              </div>
+                              <p className="text-xs font-semibold text-navy-900 leading-snug px-1">
+                                {step.description}
+                              </p>
+                            </div>
+
+                            {sIdx < centerTheory.sorModel.length - 1 ? (
+                              <div className="hidden sm:flex items-center justify-center pt-10">
+                                <ArrowRight
+                                  className="w-4 h-4 text-navy-950"
+                                  aria-hidden="true"
+                                />
+                              </div>
+                            ) : null}
+                          </Fragment>
+                        ))}
+                      </div>
+                    </div>
+                  ) : null}
+                </div>
               </TextDropdown>
             </Panel>
           </motion.div>

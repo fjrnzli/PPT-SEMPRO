@@ -74,7 +74,6 @@ export function Slide8Analisis({ isActive = false }) {
         <div className="max-w-2xl mx-auto w-full">
           <Panel variant="white" className="p-4 flex flex-col gap-3">
             <TextDropdown
-              indexBadge="1"
               variant="light"
               label={renderParts(slide8Data.parentCard.titleParts)}
               isOpen={isOpen}

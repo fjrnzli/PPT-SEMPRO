@@ -187,6 +187,33 @@ export const slide2Data = {
         ],
       },
     ],
+    variableRationale: {
+      id: 'dasar-pemilihan-variabel',
+      trigger: 'Dasar Pemilihan Variabel Penelitian',
+      items: [
+        {
+          titleParts: [
+            { text: 'Negative Electronic Word of Mouth', italic: true },
+            { text: ' (X)', italic: false },
+          ],
+          body: 'Keberadaan informasi dan ulasan negatif mengenai destinasi pada berbagai platform digital.',
+        },
+        {
+          titleParts: [
+            { text: 'Destination Image', italic: true },
+            { text: ' (Z)', italic: false },
+          ],
+          body: 'Informasi negatif berpotensi memengaruhi persepsi, keyakinan, dan perasaan wisatawan terhadap destinasi.',
+        },
+        {
+          titleParts: [
+            { text: 'Revisit Intention', italic: true },
+            { text: ' (Y)', italic: false },
+          ],
+          body: 'Citra destinasi yang terbentuk berpotensi memengaruhi niat wisatawan untuk berkunjung kembali.',
+        },
+      ],
+    },
   },
   babak2D: {
     cards: [
@@ -403,6 +430,29 @@ export const slide4Data = {
     ],
     author: 'Mehrabian dan Russell (1974)',
     body: 'Rangsangan dari lingkungan eksternal dapat mempengaruhi kondisi internal individu yang kemudian menghasilkan respons perilaku tertentu.',
+    sorModel: [
+      {
+        letter: 'S',
+        stage: 'Stimulus',
+        variable: 'Negative e-WOM',
+        description: 'Informasi negatif yang diterima melalui internet.',
+        bg: '#1E56A0',
+      },
+      {
+        letter: 'O',
+        stage: 'Organism',
+        variable: 'Destination Image',
+        description: 'Persepsi dan perasaan wisatawan terhadap destinasi.',
+        bg: '#967440',
+      },
+      {
+        letter: 'R',
+        stage: 'Response',
+        variable: 'Revisit Intention',
+        description: 'Niat wisatawan untuk berkunjung kembali.',
+        bg: '#2D755E',
+      },
+    ],
   },
   branchTheories: [
     {
@@ -828,12 +878,22 @@ export const slide8Data = {
       ],
       lead: 'Digunakan untuk menguji kekuatan dan hubungan antar variabel dalam model penelitian.',
       bullets: [
-        [{ text: 'VIF: uji kolinearitas', italic: false }],
-        [{ text: 'R²: koefisien determinasi', italic: false }],
-        [{ text: 'f²: ukuran pengaruh', italic: false }],
+        [{ text: 'VIF: nilai < 5,00', italic: false }],
         [
-          { text: 'PLSpredict', italic: true },
-          { text: ': kemampuan prediksi model', italic: false },
+          {
+            text: 'R²: 0,75 = kuat; 0,50 = moderat; 0,25 = lemah.',
+            italic: false,
+          },
+        ],
+        [
+          {
+            text: 'f²: 0,02 = kecil; 0,15 = sedang; 0,35 = besar.',
+            italic: false,
+          },
+        ],
+        [
+          { text: 'Q²predict', italic: true },
+          { text: ' > 0', italic: false },
         ],
       ],
     },
@@ -847,8 +907,17 @@ export const slide8Data = {
         ],
         [{ text: 'Tingkat signifikansi 5%', italic: false }],
         [
+          { text: 'Pengujian dua arah (', italic: false },
+          { text: 'two-tailed test', italic: true },
+          { text: ')', italic: false },
+        ],
+        [
           { text: 'P-value', italic: true },
           { text: ' < 0,05', italic: false },
+        ],
+        [
+          { text: 'T-statistic', italic: true },
+          { text: ' > 1,96', italic: false },
         ],
         [
           { text: 'Direct Effect', italic: true },

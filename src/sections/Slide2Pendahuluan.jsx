@@ -73,9 +73,12 @@ export function Slide2Pendahuluan({
           event.preventDefault();
           const target = slide2Data.babak2C.dropdowns[num - 1];
           if (target) toggleImageDropdown(target.id);
-        } else if (num >= 4 && num <= 7) {
+        } else if (num === 4) {
           event.preventDefault();
-          const target = slide2Data.babak2D.cards[num - 4];
+          toggleTextDropdown(slide2Data.babak2C.variableRationale.id);
+        } else if (num >= 5 && num <= 8) {
+          event.preventDefault();
+          const target = slide2Data.babak2D.cards[num - 5];
           if (target) toggleTextDropdown(target.id);
         }
       }
@@ -102,7 +105,6 @@ export function Slide2Pendahuluan({
                 </p>
               </div>
               <ImageDropdownModal
-                indexBadge="1"
                 variant="light"
                 label={babak2A.dropdown.trigger}
                 src={babak2A.dropdown.src}
@@ -170,7 +172,6 @@ export function Slide2Pendahuluan({
             </div>
 
             <TextDropdown
-              indexBadge="2"
               variant="light"
               label={babak2B.dropdown.trigger}
               isOpen={openTextIds.includes('simpulan')}
@@ -226,11 +227,10 @@ export function Slide2Pendahuluan({
             <p className="table-copy text-navy-900">{babak2C.body}</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-            {babak2C.dropdowns.map((item, idx) => (
+          <div className="grid grid-cols-1 lg:grid-cols-[1.45fr_1.05fr_0.9fr] gap-3">
+            {babak2C.dropdowns.map((item) => (
               <ImageDropdownModal
                 key={item.id}
-                indexBadge={String(idx + 1)}
                 variant="light"
                 label={item.trigger}
                 src={item.src}
@@ -239,8 +239,39 @@ export function Slide2Pendahuluan({
                 isOpen={openImageId === item.id}
                 onToggle={() => toggleImageDropdown(item.id)}
                 onClose={() => setOpenImageId(null)}
+                buttonClassName="px-3.5 lg:whitespace-nowrap"
               />
             ))}
+          </div>
+
+          <div className="flex justify-center pt-1">
+            <div className="w-full max-w-4xl">
+              <TextDropdown
+                variant="light"
+                label={babak2C.variableRationale.trigger}
+                isOpen={openTextIds.includes(babak2C.variableRationale.id)}
+                onToggle={() =>
+                  toggleTextDropdown(babak2C.variableRationale.id)
+                }
+                buttonClassName="max-w-md mx-auto justify-center gap-3"
+              >
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  {babak2C.variableRationale.items.map((sub, sIdx) => (
+                    <div
+                      key={sIdx}
+                      className="p-3.5 rounded-[8px] bg-white border border-slate-200 flex flex-col gap-1.5"
+                    >
+                      <h4 className="table-copy font-extrabold text-royal">
+                        <RichText parts={sub.titleParts} />
+                      </h4>
+                      <p className="caption-copy font-medium text-navy-900">
+                        {sub.body}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </TextDropdown>
+            </div>
           </div>
         </Panel>
 
@@ -253,7 +284,6 @@ export function Slide2Pendahuluan({
               className="p-3.5"
             >
               <TextDropdown
-                indexBadge={String(idx + 4)}
                 variant="light"
                 label={<RichText parts={card.titleParts} />}
                 isOpen={openTextIds.includes(card.id)}

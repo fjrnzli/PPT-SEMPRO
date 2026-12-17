@@ -856,7 +856,7 @@ export const slide8Data = {
         { text: 'Analisis ', italic: false },
         { text: 'Outer Model', italic: true },
       ],
-      lead: 'Digunakan untuk menguji validitas dan reliabilitas instrumen penelitian.',
+      lead: 'Untuk menguji kualitas hubungan antara setiap indikator dengan konstruk laten yang diwakilinya.',
       bullets: [
         [
           { text: 'Validitas konvergen: ', italic: false },
